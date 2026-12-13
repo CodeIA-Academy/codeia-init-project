@@ -74,6 +74,15 @@ para que cualquier agente de interfaz las reciba en su encargo.
 ### 1.9 Flujo Git
 - ¿Se aplica la skill `branching-avanzado`? Recomendación: sí.
 - Rama principal (`main` o `master`) y si el repositorio tiene remoto publicado.
+- Repositorio privado de planes (2.17): nombre y cuenta del repositorio (por defecto
+  `<proyecto>-plans`, privado) y carpeta donde se clona fuera del proyecto.
+
+### 1.10 Tipo de proyecto, SEO y documentación
+- ¿Es una web (sitio, aplicación web o tienda)? Si lo es, la página 404 es obligatoria (2.16).
+- ¿Se va a trabajar el SEO? Si es así, sitemap y `robots.txt` son obligatorios (2.16).
+- ¿Se va a documentar la aplicación? Si es así, dónde: carpeta del repositorio (por ejemplo
+  `docs/`), sitio de documentación (Mintlify, Docusaurus...), wiki u otro destino. Recomendación:
+  `docs/` en el repositorio, una página por área funcional.
 
 ---
 
@@ -257,6 +266,35 @@ Se concreta con las respuestas de 1.3. Mínimos comunes:
   gestor elegido, actualizar scripts, CI, Dockerfile y documentación) y se pregunta antes de hacerlo;
   nunca se migra en silencio a mitad de otra tarea.
 
+### 2.16 Webs, SEO y documentación viva
+- **Web**: si el proyecto es una web, la **página 404 se crea sí o sí**, con el diseño del sitio,
+  un mensaje claro y enlaces para volver (inicio y, si hay, búsqueda). Devuelve el código HTTP 404
+  real, nunca un 200. No se da por cerrada la primera versión publicable sin ella.
+- **SEO**: si se trabaja el SEO, se crean **`sitemap.xml`** (generado a partir de las rutas o del
+  contenido reales, actualizado solo y sin páginas privadas, redirigidas ni `noindex`) y
+  **`robots.txt`** que lo enlaza. Cada página pública tiene título, descripción y URL canónica.
+- **Documentación viva**: si se documenta la aplicación, la documentación se actualiza **en la misma
+  fase** que cambia el comportamiento, no al final del proyecto. Si la fase 3 es el login, al
+  cerrarla ya está escrita o actualizada la documentación del login. Cada fase del plan lleva entre
+  sus criterios de aceptación las páginas de documentación que toca, y la fase no se cierra sin
+  ellas.
+
+### 2.17 Planes en repositorio privado aparte
+- Los planes, informes y auditorías (`plans/`) no se versionan en el repositorio del proyecto.
+  Viven en un **repositorio privado aparte** (por defecto `<proyecto>-plans`), clonado fuera del
+  proyecto, y en el proyecto hay un **enlace simbólico** `plans` que apunta al clon, con `/plans`
+  en el `.gitignore`.
+- Los commits de planes se hacen en el repositorio de planes (`git -C plans ...`), nunca en el del
+  proyecto.
+- **Arranque**: se crea el repositorio de planes (privado, confirmando antes nombre y cuenta), se
+  clona y se crean el enlace y la entrada del `.gitignore`.
+- **Proyecto existente con `plans/` versionada**: se mueve su contenido al repositorio de planes
+  (commit inicial allí), se saca del seguimiento con `git rm -r --cached plans`, se crean el enlace
+  y la entrada del `.gitignore`, y se hace commit en los dos repositorios. No se reescribe el
+  historial salvo que el usuario lo pida. No se hace a mitad de una fase con agentes escribiendo en
+  `plans/`.
+- La ruta del clon queda en la capa 3 del `CLAUDE.md`.
+
 ## 3. Plantilla del `CLAUDE.md` del proyecto
 
 Con el cuestionario cerrado, se genera el `CLAUDE.md` del proyecto con esta estructura de tres capas:
@@ -291,6 +329,9 @@ decisión concreta (por ejemplo, «el aviso definido en 1.2» pasa a ser el comp
 - Observabilidad: <servicio de errores, dónde están los logs>
 - Despliegue: <plataforma y tipo de servidor, o «sin decidir»>
 - Git: <branching-avanzado sí/no, rama principal, remoto>
+- Planes: <repositorio privado de planes y ruta del clon enlazado como `plans`>
+- Web, SEO y documentación: <web sí/no (404 obligatoria), SEO sí/no (sitemap y robots), destino de
+  la documentación o «no se documenta»>
 
 ## Registro de decisiones
 <Fecha y decisión, cada vez que una respuesta del cuestionario cambie.>

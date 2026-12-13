@@ -60,6 +60,7 @@ Recorre la sección 1 del archivo de criterios en este orden de rondas:
 2. Componentes de interfaz (1.2).
 3. Entornos y base de datos (1.3) e idiomas (1.4).
 4. Autenticación y sesión (1.6), observabilidad (1.7) y despliegue (1.8).
+5. Tipo de proyecto, SEO y documentación (1.10) y repositorio de planes (1.9).
 
 Con el stack confirmado, propón las buenas prácticas propias de ese stack (5 a 10, concretas y
 verificables) y pide confirmación en una pregunta de selección múltiple.
@@ -106,6 +107,14 @@ Comprueba los criterios de la sección 4 del archivo de criterios y da el result
 ruta del `CLAUDE.md`, copia de seguridad si la hubo, tabla de puertos y cualquier punto «sin
 decidir» que quede pendiente. El arranque solo se da por cerrado si se cumplen los cuatro criterios.
 
+## Paso 7 · Repositorio de planes
+
+Con el `CLAUDE.md` confirmado, aplica la regla 2.17: crea el repositorio privado de planes con el
+nombre y la cuenta confirmados, clónalo fuera del proyecto, crea el enlace simbólico `plans` y
+añade `/plans` al `.gitignore`. Si el proyecto ya tiene `plans/` versionada, sigue el procedimiento
+de migración de 2.17. Es la única excepción a «no se toca infraestructura» de esta skill, y solo
+con la confirmación del paso 4.
+
 ## Modo actualización
 
 Cuando el bloque ya existe (o con `--actualizar`):
@@ -113,7 +122,7 @@ Cuando el bloque ya existe (o con `--actualizar`):
 1. Lee las decisiones actuales del bloque.
 2. Pregunta qué apartados se quieren revisar (selección múltiple con los apartados de la sección 1).
 3. Haz solo esas preguntas, con la respuesta actual como opción recomendada si sigue siendo válida.
-4. Pasos 4 a 6 igual, añadiendo al registro de decisiones una entrada fechada por cada cambio.
+4. Pasos 4 a 7 igual, añadiendo al registro de decisiones una entrada fechada por cada cambio.
 
 Si al actualizar se activa el multiidioma en un proyecto que no lo tenía, aplica la regla 2.9:
 antes de cualquier otra cosa, pregunta idioma principal, idiomas, origen de los datos y alcance.
